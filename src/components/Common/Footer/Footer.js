@@ -3,9 +3,8 @@ import { Link } from 'react-router';
 import styles from './Footer.module.css';
 
 /**
- * Footer Component.
- *
- * @returns {Component}
+ * Render resource links and the search field.
+ * @returns {React.JSX.Element} The page footer.
  */
 function Footer() {
   return (
@@ -48,8 +47,8 @@ function Footer() {
       </div>
 
       <form action="#" className={styles.searchContainer}>
-        <label>Search:</label>
-        <input type="text" />
+        <label htmlFor="search">Search:</label>
+        <input id="search" type="text" />
       </form>
     </div>
   );

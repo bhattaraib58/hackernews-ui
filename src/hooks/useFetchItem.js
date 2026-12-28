@@ -10,7 +10,10 @@ import { getItem } from 'services/item';
 export default function useFetchItem(itemId) {
   const { data, isPending, isSuccess, error } = useQuery({
     queryKey: ['item', itemId],
-    /** Load one story or comment. */
+    /**
+     * Load one story or comment.
+     * @returns {Promise<object|null>} The requested item, if available.
+     */
     queryFn: () => getItem(itemId + '.json'),
     enabled: Boolean(itemId)
   });

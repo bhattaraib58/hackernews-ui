@@ -4,33 +4,29 @@ import appConfig from 'appConfig';
 
 import styles from './ErrorBoundary.module.css';
 
+/** Keep a rendering error from taking down the entire page. */
 export default class ErrorBoundary extends Component {
-  constructor(props) {
-    super(props);
-    this.state = {
-      hasError: false,
-      error: null,
-      errorInfo: null
-    };
+  state = { error: null };
+
+  /**
+   * Store the render failure before React retries the component tree.
+   * @param {Error} error - Exception from a descendant.
+   * @returns {{error: Error}} State used to display the fallback.
+   */
+  static getDerivedStateFromError(error) {
+    return { error };
   }
 
-  static getDerivedStateFromError() {
-    return { hasError: true };
-  }
-
-  componentDidCatch(error, errorInfo) {
-    this.setState({
-      error,
-      errorInfo
-    });
-  }
-
+  /**
+   * Show diagnostic details only during development.
+   * @returns {React.ReactNode} The children or the fallback message.
+   */
   render() {
-    if (this.state.hasError) {
+    if (this.state.error) {
       return (
         <div className={styles.container}>
           <div className={styles.messageWrapper}>
-            <h2 className={styles.header}>Opps !!! Something Went Wrong</h2>
+            <h2 className={styles.header}>Something went wrong</h2>
 
             {appConfig.devMode ? (
               <p className={styles.subText}>Please refer below for further information</p>

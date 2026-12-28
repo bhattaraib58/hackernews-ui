@@ -6,23 +6,25 @@
   "author": "Biplap Bhattarai",
   "repository": "git@github.com:bhattaraib58/hackernews-ui.git",
   "scripts": {
-    "start": "vite",
+    "dev": "vite",
     "start:dev": "npm run dev",
+    "start": "vite",
     "build": "vite build",
     "test": "vitest run",
-    "predeploy": "npm run build",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
     "eslint": "eslint . --max-warnings 0",
     "eslint:fix": "npm run eslint -- --fix",
+    "prettier": "prettier --check .",
+    "prettier:fix": "prettier --write .",
     "lint": "npm run prettier && npm run eslint",
-    "lint:fix": "npm run prettier:fix && npm run eslint:fix",
-    "prettier": "prettier --check \"{src,public}/**/*.{js,html,css,md,yml,yaml,json}\" index.html --log-level warn",
-    "prettier:fix": "prettier --write \"{src,public}/**/*.{js,html,css,md,yml,yaml,json}\" index.html --log-level warn",
-    "prepare": "husky",
-    "dev": "vite",
+    "lint:fix": "npm run eslint:fix && npm run prettier:fix",
+    "check": "npm run lint && npm run test:coverage && npm run build",
     "bootstrap": "npm ci",
-    "test:watch": "vitest",
+    "prepare": "husky",
+    "test:e2e": "playwright test",
     "preview": "vite preview",
-    "check": "npm run lint && npm test && npm run build"
+    "predeploy": "npm run build"
   },
   "lint-staged": {
     "*.js": [
@@ -50,7 +52,6 @@
     "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-jsdoc": "^65.10.4",
-    "eslint-plugin-prettier": "^5.5.7",
     "eslint-plugin-react-hooks": "^7.1.1",
     "globals": "^17.15.1",
     "happy-dom": "^21.0.4",
@@ -58,10 +59,21 @@
     "lint-staged": "^17.7.1",
     "prettier": "^3.10.3",
     "vite": "^8.4.6",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "@playwright/test": "^1.66.1",
+    "@stylistic/eslint-plugin": "^6.1.1",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "eslint-plugin-react-refresh": "^0.5.8",
+    "semver": "^7.8.6"
   },
   "engines": {
     "node": ">=24"
   },
-  "type": "module"
+  "type": "module",
+  "overrides": {
+    "eslint-plugin-jsx-a11y": {
+      "eslint": "$eslint"
+    }
+  }
 }

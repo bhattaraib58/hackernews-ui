@@ -10,19 +10,24 @@ import PageView from 'components/Pages/PageView';
 import PageNotFound from 'components/Pages/PageNotFound';
 import StoryDiscussion from 'components/Pages/StoryDiscussion';
 
-/** Reset scroll position after client-side navigation. */
+/**
+ * Reset scroll position after client-side navigation.
+ * @returns {null} No visible content.
+ */
 function ScrollToTop() {
   const location = useLocation();
+
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [location]);
+
   return null;
 }
 
 /**
- * Top level application router.
+ * Match feed and discussion URLs inside the shared page layout.
  *
- * @returns {Component}
+ * @returns {React.JSX.Element} The active page with navigation and footer.
  */
 const Router = () => {
   return (

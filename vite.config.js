@@ -29,7 +29,12 @@ export default defineConfig(({ mode }) => {
       include: ['src/**/*.test.js'],
       environment: 'happy-dom',
       env: { VITE_API_BASE_URL: '', VITE_PORT: '5173' },
-      setupFiles: ['./src/setupTests.js']
+      setupFiles: ['./src/setupTests.js'],
+      coverage: {
+        thresholds: { lines: 80, functions: 80, statements: 80, branches: 70 },
+        include: ['src/**/*.js'],
+        exclude: ['src/index.js', 'src/setupTests.js', 'src/**/*.test.js']
+      }
     }
   };
 });

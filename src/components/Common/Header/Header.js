@@ -6,9 +6,8 @@ import Logo from 'assets/images/Logo.gif';
 import styles from './Header.module.css';
 
 /**
- * Header Component.
- *
- * @returns {Component}
+ * Render the site logo and feed navigation.
+ * @returns {React.JSX.Element} The site navigation.
  */
 function Header() {
   return (

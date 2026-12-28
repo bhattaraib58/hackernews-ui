@@ -13,10 +13,10 @@ import { getTimeDifference } from 'utils/utils';
 import styles from './Comment.module.css';
 
 /**
- * Individual Comment Component.
- *
- * @param {*} props
- * @returns {Component}
+ * Render a comment and its collapsible reply tree.
+ * @param {object} props - Component properties.
+ * @param {number} props.commentId - Hacker News comment ID.
+ * @returns {React.JSX.Element|null} The thread or null for a non-comment item.
  */
 function Comment({ commentId }) {
   const [isCommentCollapsed, setIsCommentCollapsed] = useState(false);
@@ -54,9 +54,15 @@ function Comment({ commentId }) {
             <li>{getTimeDifference(userComment.time)}</li>
           </ul>
 
-          <div className={styles.expandHide} onClick={() => setIsCommentCollapsed(!isCommentCollapsed)}>
+          <button
+            type="button"
+            aria-expanded={!isCommentCollapsed}
+            aria-label="Toggle replies"
+            className={styles.expandHide}
+            onClick={() => setIsCommentCollapsed(!isCommentCollapsed)}
+          >
             [{isCommentCollapsed ? '+' : '-'}]
-          </div>
+          </button>
         </div>
 
         <div className={`ml-20 ${styles.commentMessage} ${isCommentCollapsed ? styles.displayNone : ''}`}>
@@ -74,8 +80,8 @@ function Comment({ commentId }) {
       </div>
 
       <div className={`ml-20 ${isCommentCollapsed ? styles.displayNone : ''}`}>
-        {userComment?.kids?.map((commentId) => (
-          <Comment key={commentId} commentId={commentId} />
+        {userComment?.kids?.map((replyId) => (
+          <Comment key={replyId} commentId={replyId} />
         ))}
       </div>
     </>

@@ -21,7 +21,10 @@ function PageView() {
     isError
   } = useQuery({
     queryKey: ['news', storyType],
-    /** Normalize the feed response to an array of item IDs. */
+    /**
+     * Normalize the feed response to an array of item IDs.
+     * @returns {Promise<number[]>} Ordered IDs for the selected feed.
+     */
     queryFn: async () => Object.values((await getAllNews(storyType + 'stories.json')) ?? {})
   });
   const start = (currentPageNumber - 1) * ITEMS_PER_PAGE;
