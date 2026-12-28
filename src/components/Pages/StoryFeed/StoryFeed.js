@@ -6,13 +6,13 @@ import { BeatLoader } from 'react-spinners';
 import { ITEMS_PER_PAGE } from 'constants/numbers';
 
 import Story from 'components/Common/Story';
-import NextPage from 'components/Pages/PageView/Components/NextPage';
+import NextPage from 'components/Pages/StoryFeed/Components/NextPage';
 
 /**
  * Render one page of the selected feed.
  * @returns {React.JSX.Element} Stories, a loader or a request error.
  */
-function PageView() {
+function StoryFeed() {
   const { storyType = 'top', page = '1' } = useParams();
   const currentPageNumber = Number(page);
   const {
@@ -55,4 +55,4 @@ function PageView() {
   );
 }
 
-export default PageView;
+export default StoryFeed;

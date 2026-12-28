@@ -6,7 +6,7 @@ import ROUTES from 'constants/routes';
 import Header from 'components/Common/Header';
 import Footer from 'components/Common/Footer';
 
-import PageView from 'components/Pages/PageView';
+import StoryFeed from 'components/Pages/StoryFeed';
 import PageNotFound from 'components/Pages/PageNotFound';
 import StoryDiscussion from 'components/Pages/StoryDiscussion';
 
@@ -38,9 +38,9 @@ const Router = () => {
 
         <Routes>
           <Route path={ROUTES.STORY_DISCUSSION} element={<StoryDiscussion />} />
-          <Route path={ROUTES.STORY_TYPE_WITH_PAGE} element={<PageView />} />
-          <Route path={ROUTES.STORY_TYPE} element={<PageView />} />
-          <Route path={ROUTES.HOME} element={<PageView />} />
+          <Route path={ROUTES.STORY_TYPE_WITH_PAGE} element={<StoryFeed />} />
+          <Route path={ROUTES.STORY_TYPE} element={<StoryFeed />} />
+          <Route path={ROUTES.HOME} element={<StoryFeed />} />
 
           <Route path="*" element={<PageNotFound />} />
         </Routes>
