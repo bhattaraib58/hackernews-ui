@@ -1,17 +1,86 @@
-# Build directory
-dist
-build
+# Dependencies
+node_modules/
+.pnpm-store/
+.yarn/
+.pnp.*
 
-# Test directories
-coverage
-.nyc_output
+# Build and production artifacts
+dist/
+build/
+out/
+.output/
+.next/
+.nuxt/
+*.tsbuildinfo
 
-# Logs
-logs
+# Package manager lock files
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+bun.lock
+bun.lockb
 
-# Minified files
-**/*{.,-}min.js
-**/*{.,-}min.css
+# Testing and coverage
+coverage/
+.nyc_output/
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+playwright/.auth/
 
-# NPM files
-package.json
+# Cypress artifacts
+cypress/videos/
+cypress/screenshots/
+cypress/reports/
+cypress/results/
+cypress/downloads/
+cypress/cucumber-json/
+reports/cucumber*
+
+# Logs and diagnostic reports
+logs/
+*.log
+report.*.json
+
+# Minified files and source maps
+**/*.min.js
+**/*-min.js
+**/*.min.css
+**/*-min.css
+**/*.map
+
+# Cache and tooling artifacts
+.cache/
+.parcel-cache/
+.vite/
+.turbo/
+.nx/
+.scannerwork/
+.eslintcache
+.prettiercache
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Infrastructure artifacts
+.terraform/
+.serverless/
+.aws-sam/
+*.tfstate
+*.tfstate.*
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Generated files
+**/*.generated.*
+**/*.gen.*
+
+# Git metadata
+.git/

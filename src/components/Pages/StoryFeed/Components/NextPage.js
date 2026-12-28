@@ -1,6 +1,4 @@
-import React from 'react';
-import PropTypes from 'prop-types';
-import { NavLink as Link } from 'react-router-dom';
+import { NavLink as Link } from 'react-router';
 
 import ROUTES from 'constants/routes';
 import { ITEMS_PER_PAGE } from 'constants/numbers';
@@ -8,17 +6,16 @@ import { ITEMS_PER_PAGE } from 'constants/numbers';
 import { interpolate } from 'utils/httpUtil';
 
 /**
- * Next Page Component.
- * Shows Option to goto Next page or Not based on remaining Items.
- *
- * @param {*} props
- * @returns {Component}
+ * Link to the next page when the feed has more stories.
+ * @param {object} props - Component properties.
+ * @param {string} props.storyType - Feed name used in the route.
+ * @param {string|number} props.page - Current one-based page number.
+ * @param {number[]} props.news - Ordered IDs for the full feed.
+ * @returns {React.JSX.Element|null} The pagination link or null at the end of the feed.
  */
 function NextPage({ storyType = '', page = 0, news = [] }) {
   const currentPageNumber = parseInt(page);
-  const pagesRemaining = parseInt(news?.length / (currentPageNumber * ITEMS_PER_PAGE)) || 0;
-
-  if (pagesRemaining > 0) {
+  if (news.length > currentPageNumber * ITEMS_PER_PAGE) {
     const nextPageNumber = currentPageNumber + 1;
     const nextPageRoute = interpolate(ROUTES.STORY_TYPE_WITH_PAGE, { storyType, page: nextPageNumber });
 
@@ -31,11 +28,5 @@ function NextPage({ storyType = '', page = 0, news = [] }) {
 
   return null;
 }
-
-NextPage.propTypes = {
-  news: PropTypes.array,
-  storyType: PropTypes.string,
-  page: PropTypes.number
-};
 
 export default NextPage;

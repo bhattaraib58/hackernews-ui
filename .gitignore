@@ -1,31 +1,210 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+# ==================================================
+# Dependencies
+# ==================================================
+node_modules/
+jspm_packages/
+bower_components/
+web_modules/
+.pnpm-store/
+.pnp
+.pnp.*
+.yarn-integrity
 
-# dependencies
-/node_modules
-/.pnp
-.pnp.js
-package-lock.json
+# Yarn Berry
+.yarn/*
+!.yarn/patches/
+!.yarn/plugins/
+!.yarn/releases/
+!.yarn/sdks/
+!.yarn/versions/
 
-# testing
-/coverage
+# ==================================================
+# Build and production artifacts
+# ==================================================
+build/
+dist/
+out/
+.output/
+*.tsbuildinfo
+*.tgz
 
-# production
-/build
+# ==================================================
+# Environment variables and local configuration
+# ==================================================
+.env
+.env.*
+!.env.example
+!.env.*.example
+.npmrc
+cypress.env.json
+*.local
 
-# misc
-.DS_Store
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
-
+# ==================================================
+# Logs and diagnostic reports
+# ==================================================
+logs/
+*.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+lerna-debug.log*
+pnpm-debug.log*
+report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
 
-/.history
-.vscode/*
-!.vscode/settings.json
-!.vscode/tasks.json
-!.vscode/launch.json
-!.vscode/extensions.json
+# ==================================================
+# Runtime data
+# ==================================================
+pids/
+*.pid
+*.seed
+*.pid.lock
+.node_repl_history
+
+# ==================================================
+# Testing and code coverage
+# ==================================================
+coverage/
+*.lcov
+.nyc_output/
+lib-cov/
+__snapshots__/__diff_output__/
+
+# Cypress
+cypress/videos/
+cypress/reports/
+cypress/cucumber-json/
+cypress/screenshots/
+cypress/downloads/
+cypress/results/
+reports/cucumber*
+
+# Playwright
+test-results/
+playwright-report/
+playwright/.cache/
+playwright/.auth/
+blob-report/
+
+# ==================================================
+# Code quality and static analysis
+# ==================================================
+.eslintcache
+.stylelintcache
+.prettiercache
+.scannerwork/
+sonar-project.properties
+
+# ==================================================
+# Framework-generated files
+# ==================================================
+
+# Next.js
+.next/
+
+# Nuxt.js and Nitro
+.nuxt/
+.nitro/
+
+# Gatsby
+.cache/
+
+# SvelteKit
+.svelte-kit/
+
+# Astro
+.astro/
+
+# VuePress
+.vuepress/dist/
+.vuepress/.cache/
+.vuepress/.temp/
+.temp/
+
+# VitePress
+**/.vitepress/dist/
+**/.vitepress/cache/
+
+# Docusaurus
+.docusaurus/
+
+# Vite
+.vite/
+vite.config.js.timestamp-*
+vite.config.ts.timestamp-*
+
+# ==================================================
+# Build tools and package manager caches
+# ==================================================
+.npm/
+.parcel-cache/
+.grunt/
+.fusebox/
+.lock-wscript
+.tern-port
+.turbo/
+.nx/cache/
+.nx/workspace-data/
+.nx/migrate-runs/
+
+# ==================================================
+# Cloud and local infrastructure
+# ==================================================
+.serverless/
+.dynamodb/
+.firebase/
+.aws-sam/
+.vercel/
+.netlify/
+.localstack/
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+crash.*.log
+
+# ==================================================
+# IDEs and editors
+# ==================================================
+.idea/
+.vscode/
+.vscode-test/
+.vscode-test-web/
+*.iml
+*.swp
+*.swo
+*~
+
+# ==================================================
+# Operating system files
+# ==================================================
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+Desktop.ini
+
+# ==================================================
+# Temporary files
+# ==================================================
+tmp/
+temp/
+*.tmp
+*.bak
+*.orig
+
+# ==================================================
+# Security and sensitive credentials
+# ==================================================
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+credentials.json
+service-account.json
+service-account-key.json

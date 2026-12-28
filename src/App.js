@@ -2,29 +2,24 @@ import 'assets/style/reset.css';
 import 'assets/style/style.css';
 import 'assets/style/responsive.css';
 
-import React from 'react';
-import { Provider } from 'react-redux';
-import { PersistGate } from 'redux-persist/integration/react';
+import { QueryClientProvider } from '@tanstack/react-query';
 
-import Router from 'components/Router';
+import queryClient from 'utils/queryClient';
 import ErrorBoundary from 'components/Pages/ErrorBoundary';
-
-import store, { persistor } from 'store';
+import Router from 'components/Router';
 
 /**
- * App Component.
+ * Provide a single query cache across page changes.
  *
- * @returns {Component}
+ * @returns {React.JSX.Element} The application router wrapped in the query provider.
  */
 function App() {
   return (
-    <Provider store={store}>
-      <PersistGate loading={null} persistor={persistor}>
-        <ErrorBoundary>
-          <Router />
-        </ErrorBoundary>
-      </PersistGate>
-    </Provider>
+    <QueryClientProvider client={queryClient}>
+      <ErrorBoundary>
+        <Router />
+      </ErrorBoundary>
+    </QueryClientProvider>
   );
 }
 

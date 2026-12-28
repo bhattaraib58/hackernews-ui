@@ -1,8 +1,5 @@
-import PropTypes from 'prop-types';
-import React, { useEffect } from 'react';
-import { NavLink as Link } from 'react-router-dom';
-import BeatLoader from 'react-spinners/BeatLoader';
-import CircleLoader from 'react-spinners/CircleLoader';
+import { NavLink as Link } from 'react-router';
+import { BeatLoader, CircleLoader } from 'react-spinners';
 
 import useFetchItem from 'hooks/useFetchItem';
 
@@ -15,19 +12,15 @@ import { extractHostname, getTimeDifference } from 'utils/utils';
 import styles from './Story.module.css';
 
 /**
- * Individual Story Component.
- *
- * @param {*} props
- * @returns {Component}
+ * Display a ranked story or the root item of a discussion.
+ * @param {object} props - Component properties.
+ * @param {number} props.storyId - Hacker News item ID.
+ * @param {number|null} [props.storyIndex] - Rank in the feed or null in a discussion.
+ * @param {boolean} [props.isStoryDiscussion] - Use the discussion loading indicator.
+ * @returns {React.JSX.Element} The item, a loading indicator or a request error.
  */
-function Story({ storyId = 0, storyIndex = 0, isStoryDiscussion = false, setStoryInfo = () => {} }) {
+function Story({ storyId = 0, storyIndex = 0, isStoryDiscussion = false }) {
   const { item: story, gettingItem, gettingItemError, gettingItemSuccess } = useFetchItem(storyId);
-
-  useEffect(() => {
-    if (isStoryDiscussion) {
-      setStoryInfo({ story, gettingItem, gettingItemError, gettingItemSuccess });
-    }
-  }, [story, gettingItem, gettingItemError, gettingItemSuccess, isStoryDiscussion, setStoryInfo]);
 
   if (gettingItem) {
     const Loader = isStoryDiscussion ? BeatLoader : CircleLoader;
@@ -89,12 +82,5 @@ function Story({ storyId = 0, storyIndex = 0, isStoryDiscussion = false, setStor
     </div>
   );
 }
-
-Story.propTypes = {
-  isStoryDiscussion: PropTypes.bool,
-  setStoryInfo: PropTypes.func,
-  storyId: PropTypes.number,
-  storyIndex: PropTypes.number
-};
 
 export default Story;

@@ -1,54 +1,27 @@
-import { useState, useEffect } from 'react';
+import { useQuery } from '@tanstack/react-query';
 
 import { getItem } from 'services/item';
 
 /**
- * Use Fetch Item Custom Hook.
- * Fetch And Get Data By passing ItemId.
- *
- * @param {number} itemId
- * @returns {Component}
+ * Fetch a story or comment by its Hacker News ID.
+ * @param {number} itemId - The item to load.
+ * @returns {object} Item data and request status.
  */
-function useFetchItem(itemId) {
-  const [item, setItem] = useState(null);
-  const [gettingItem, setGettingItem] = useState(true);
-  const [gettingItemError, setGettingItemError] = useState(null);
-  const [gettingItemSuccess, setGettingItemSuccess] = useState(false);
-
-  useEffect(() => {
-    if (!itemId) {
-      return;
-    }
-
+export default function useFetchItem(itemId) {
+  const { data, isPending, isSuccess, error } = useQuery({
+    queryKey: ['item', itemId],
     /**
-     * Fetch Item Data based on itemId.
-     *
+     * Load one story or comment.
+     * @returns {Promise<object|null>} The requested item, if available.
      */
-    async function fetchData() {
-      try {
-        setGettingItem(true);
-        const item = await getItem(itemId + '.json');
-
-        setItem(item);
-        setGettingItem(false);
-        setGettingItemError(null);
-        setGettingItemSuccess(true);
-      } catch (error) {
-        setGettingItem(false);
-        setGettingItemSuccess(false);
-        setGettingItemError(error?.message || 'Error Fetching Comment');
-      }
-    }
-
-    fetchData();
-  }, [itemId]);
+    queryFn: () => getItem(itemId + '.json'),
+    enabled: Boolean(itemId)
+  });
 
   return {
-    item,
-    gettingItem,
-    gettingItemError,
-    gettingItemSuccess
+    item: data,
+    gettingItem: isPending && Boolean(itemId),
+    gettingItemSuccess: isSuccess && Boolean(data),
+    gettingItemError: !itemId || (!isPending && !data) ? error?.message || 'Item unavailable' : null
   };
 }
-
-export default useFetchItem;

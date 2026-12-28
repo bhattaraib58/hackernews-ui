@@ -10,45 +10,49 @@ const http = axios.create({
 });
 
 /**
- * Http GET.
+ * Send a GET request with optional query parameters.
  *
- * @param {string} url
- * @param {Object} params
- * @returns {Promise}
+ * @param {string} url - Resource URL or path relative to the API base URL.
+ * @param {object} [params={}] - Query parameters appended to the URL.
+ * @param {import('axios').ResponseType} [responseType='json'] - Format used to read the response body.
+ * @returns {Promise<import('axios').AxiosResponse>} The response with its body, status and headers.
  */
-export function get(url, params = {}) {
+export function get(url, params = {}, responseType = 'json') {
   const request = {
     method: 'get',
     url: url,
-    params: params
+    params: params,
+    responseType
   };
 
   return http(request);
 }
 
 /**
- * Http POST.
+ * Send a POST request with a request body.
  *
- * @param {string} url
- * @param {Object} data
- * @returns  {Promise}
+ * @param {string} url - Resource URL or path relative to the API base URL.
+ * @param {object} [data={}] - Payload sent in the request body.
+ * @param {import('axios').AxiosRequestConfig} [requestHeader] - Axios options merged into the request.
+ * @returns {Promise<import('axios').AxiosResponse>} The response with its body, status and headers.
  */
-export function post(url, data = {}) {
+export function post(url, data = {}, requestHeader) {
   const request = {
     method: 'post',
     url: url,
-    data: data
+    data: data,
+    ...(requestHeader || {})
   };
 
   return http(request);
 }
 
 /**
- * Http PUT.
+ * Send a PUT request with a request body.
  *
- * @param {string} url
- * @param {Object} data
- * @returns {Promise}
+ * @param {string} url - Resource URL or path relative to the API base URL.
+ * @param {object} [data={}] - Payload sent in the request body.
+ * @returns {Promise<import('axios').AxiosResponse>} The response with its body, status and headers.
  */
 export function put(url, data = {}) {
   const request = {
@@ -61,11 +65,11 @@ export function put(url, data = {}) {
 }
 
 /**
- * Http DELETE.
+ * Send a DELETE request with a request body.
  *
- * @param {string} url
- * @param {Object} data
- * @returns {Promise}
+ * @param {string} url - Resource URL or path relative to the API base URL.
+ * @param {object} [data={}] - Payload sent in the request body.
+ * @returns {Promise<import('axios').AxiosResponse>} The response with its body, status and headers.
  */
 export function remove(url, data = {}) {
   const request = {
@@ -77,68 +81,48 @@ export function remove(url, data = {}) {
   return http(request);
 }
 
-/**
- * Check the error received and perform action based on it.
- */
-http.interceptors.response.use(
-  (response) => response,
-  (error) => generateErrorHelper(error)
-);
+http.interceptors.response.use((response) => response, generateErrorHelper);
 
 /**
- * Auto adds the bearer token in Authorization Header.
+ * Prefer the API message and preserve the original failure for diagnostics.
+ * @param {import('axios').AxiosError} error - Failed request.
+ * @returns {never} Always throws the normalized error.
+ * @throws {Error} Request failure with the HTTP status and original response.
  */
-http.interceptors.request.use(
-  (config) => {
-    return config;
-  },
-  (err) => {
-    return Promise.reject(err);
-  }
-);
+export function generateErrorHelper(error) {
+  const { status, data, config } = error.response ?? {};
+  let payload = data;
 
-/**
- * Handle error responses.
- *
- * @param {*} error
- * @returns
- */
-function generateErrorHelper(error) {
-  const errorResponse = error?.response ?? error;
-  const statusCode = errorResponse?.status ?? error?.response?.data?.error ?? '';
-
-  const errorInfo = {
-    statusCode,
-    message: errorResponse?.data?.errorResponse ?? {},
-    errorDetail: error
-  };
-
-  // If server sent an error, override it here
-  if (errorResponse?.data?.message) {
-    errorInfo.message = errorResponse.data.message;
-  } else if (errorResponse?.data?.error?.message) {
-    errorInfo.message = errorResponse.data.error.message;
-  } else if (errorResponse?.message) {
-    errorInfo.message = errorResponse.message;
-  } else if (errorResponse?.statusText) {
-    errorInfo.message = errorResponse.statusText;
+  if (config?.responseType === 'arraybuffer') {
+    try {
+      payload = JSON.parse(new TextDecoder().decode(data));
+    } catch {
+      // Binary responses may have no JSON error body. Use the HTTP fallback.
+    }
   }
 
-  return Promise.reject(errorInfo);
+  const details = payload?.data?.error ?? payload?.error ?? payload;
+  const fallback = status === 401 ? 'Please sign in.' : error.message || 'Request failed';
+  const message = typeof details === 'string' ? details : details?.message || fallback;
+
+  throw Object.assign(new Error(message), {
+    status,
+    originalResponse: error,
+    errors: { message, errorCode: details?.errorCode }
+  });
 }
 
 /**
- * Build supplied string by interpolating properties after delimiter ':' with the given parameters.
+ * Replace colon-prefixed placeholders and append truthy query values without URL encoding.
+ *
+ * @param {string} str - Template containing placeholders such as :id.
+ * @param {object|null} params - Case-insensitive placeholder values. Falsy values become empty strings.
+ * @param {object} [queries={}] - Query parameters to append to the result.
+ * @returns {string} The interpolated string with its optional query string.
+ * @throws {TypeError} If the template is not a string.
  *
  * @example
- * interpolate(':name is here.', {name: 'Colly'})
- * => 'Colly is here.'
- *
- * @param {string} str
- * @param {object} params
- * @param {object} queries
- *
- * @returns String.
+ * interpolate('/users/:id', { id: 42 }, { page: 2 }); // '/users/42?page=2'
  */
 export function interpolate(str, params, queries = {}) {
   if (typeof str !== 'string') {
@@ -146,8 +130,7 @@ export function interpolate(str, params, queries = {}) {
   }
   let formattedString = str;
 
-  params = params || {}; // default params won't resolve to {} if null is passed.
-  for (const [key, value] of Object.entries(params)) {
+  for (const [key, value] of Object.entries(params || {})) {
     const val = value || '';
 
     formattedString = formattedString.replace(new RegExp(':' + key + '\\b', 'gi'), val.toString());
@@ -165,3 +148,5 @@ export function interpolate(str, params, queries = {}) {
 
   return formattedString;
 }
+
+export { http };

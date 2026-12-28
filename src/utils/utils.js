@@ -1,11 +1,9 @@
 import { get as getHostName } from 'psl';
 
 /**
- * Get the Time Difference From the Current Time.
- *
- * @param {number} previousTime
- *
- * @returns {String}
+ * Format a Hacker News timestamp relative to the current time.
+ * @param {number} previousTime - Unix timestamp in seconds.
+ * @returns {string} Rounded age in the largest applicable unit.
  */
 export function getTimeDifference(previousTime) {
   const msPerMinute = 60 * 1000;
@@ -26,17 +24,15 @@ export function getTimeDifference(previousTime) {
     return Math.round(elapsed / msPerDay) + ' days ago';
   } else if (elapsed < msPerYear) {
     return Math.round(elapsed / msPerMonth) + ' months ago';
-  } else {
-    return Math.round(elapsed / msPerYear) + ' years ago';
   }
+
+  return Math.round(elapsed / msPerYear) + ' years ago';
 }
 
 /**
- * Get Host Name of Site From Full URL.
- *
- * @param {String} url
- *
- * @returns {String}
+ * Extract a registrable domain for display beside a story.
+ * @param {string} url - Story URL with or without a protocol.
+ * @returns {string|null} Domain without subdomains, or null for an unknown suffix.
  */
 export function extractHostname(url) {
   let hostname;

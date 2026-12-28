@@ -59,9 +59,9 @@ If you have any suggestions or new feature requests, create an [issue](https://g
 
 If the code you add to a file looks drastically different from the existing code around it, it throws readers out of their rhythm when they to read it.
 
-We suggest you to `yarn lint:fix` your code before commit. This command will try to fix common linter issues automatically.
+We suggest you to `npm run lint:fix` your code before commit. This command will try to fix common linter issues automatically.
 
-Here are some linting rules we enforce in the app [APP](.eslintrc).
+See the [ESLint configuration](eslint.config.js) for the required JSDoc, accessibility and React rules.
 
 ### Documentation
 
@@ -85,7 +85,7 @@ function sendNotification(payload) {
 
 ### Tests
 
-We recommend you to write tests for any changes you've made. If you are not good at writing tests feel free to start a discussion. We will be happy to help.
+Keep Vitest tests under `src/` and Playwright scenarios under `e2e/`. Run [the local checks](README.md#checks-and-releases) before opening a pull request.
 
 ## License
 
