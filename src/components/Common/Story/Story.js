@@ -1,8 +1,6 @@
-import PropTypes from 'prop-types';
-import React, { useEffect } from 'react';
-import { NavLink as Link } from 'react-router-dom';
-import BeatLoader from 'react-spinners/BeatLoader';
-import CircleLoader from 'react-spinners/CircleLoader';
+import { useEffect } from 'react';
+import { NavLink as Link } from 'react-router';
+import { BeatLoader, CircleLoader } from 'react-spinners';
 
 import useFetchItem from 'hooks/useFetchItem';
 
@@ -89,12 +87,5 @@ function Story({ storyId = 0, storyIndex = 0, isStoryDiscussion = false, setStor
     </div>
   );
 }
-
-Story.propTypes = {
-  isStoryDiscussion: PropTypes.bool,
-  setStoryInfo: PropTypes.func,
-  storyId: PropTypes.number,
-  storyIndex: PropTypes.number
-};
 
 export default Story;

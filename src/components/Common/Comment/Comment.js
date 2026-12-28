@@ -1,7 +1,6 @@
-import PropTypes from 'prop-types';
-import React, { useState } from 'react';
-import { NavLink as Link } from 'react-router-dom';
-import GridLoader from 'react-spinners/GridLoader';
+import { useState } from 'react';
+import { NavLink as Link } from 'react-router';
+import { GridLoader } from 'react-spinners';
 
 import useFetchItem from 'hooks/useFetchItem';
 
@@ -82,9 +81,5 @@ function Comment({ commentId }) {
     </>
   );
 }
-
-Comment.propTypes = {
-  commentId: PropTypes.any
-};
 
 export default Comment;

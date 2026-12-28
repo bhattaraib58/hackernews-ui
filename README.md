@@ -8,7 +8,7 @@
 
 </div>
 
-Hackernews UI is an web application made in React.js using Hooks API. It is created with Redux, Redux-Persist, Redux-Saga, and @reduxjs/toolkit.
+Hacker News UI uses React and TanStack Query. It is based on [react-app-starter](https://github.com/bhattaraib58/react-app-starter/tree/23fbefd).
 
 The whole project uses custom css without using any CSS Library.
 
@@ -24,74 +24,28 @@ $ git clone git@github.com:bhattaraib58/hackernews-ui.git
 $ git clone https://github.com/bhattaraib58/hackernews-ui.git
 ```
 
-## Prerequisites
+## Development
 
-- [Node.js v10](https://yarnpkg.com/en/docs/install)
-- [Yarn v1](https://yarnpkg.com/en/docs/install)
-- [NPM v6](https://docs.npmjs.com/getting-started/installing-node)
-
-## File structure
-
-```
-src/
-├── appConfig.js   => represents app system wide configuration
-├── assets/        => represents images and global styles
-├── components/    => all react components
-├── constants/     => constant data
-├── services/      => http request services
-└── utils/         => helper functions
-```
-
-#### Install dependencies
+Use Node.js 24 or newer and npm. With nvm, run the following from the project directory.
 
 ```bash
-# Using npm
-$ npm install
-
-# Or using yarn
-$ yarn
+nvm install
+npm ci
+npm start
 ```
 
-**Note:** This project uses yarn as main package manager.
+Open [localhost:8848](http://localhost:8848). Both `npm run dev` and `npm run start:dev` also launch Vite.
 
-### Practices Involved in development:
+The public Hacker News API works with the defaults. To customize the API or port, copy `.env.example` to `.env`, set `VITE_API_BASE_URL` or `VITE_PORT`, and restart Vite. Values prefixed with `VITE_` are public.
 
-1. The app should uses react (use Hooks API and hook pattern).
-
-   - Building Your Own Hooks - https://reactjs.org/docs/hooks-custom.html
-   - React Redux Hooks API - https://react-redux.js.org/api/hooks
-
-2. For css styling
-
-   We use CSS Modules in React to handle styling, use this guide for more info https://programmingwithmosh.com/react/css-modules-react/
-
-## For Development
+## Production preview
 
 ```bash
-# Using npm
-$ npm start
-
-# Or using yarn
-$ yarn start
+npm run build
+npm run preview
 ```
 
-Runs the app in the development mode.<br>
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
-
-## For Production Build
-
-```bash
-# Using npm
-$ npm run build
-$ npx serve -s build
-
-# Or using yarn
-$ yarn build
-$ npx serve -s build
-```
-
-Builds the production optimized app to the `build` folder.<br>
-Your app is ready to be deployed!
+Vite writes the production files to `build/`.
 
 ## Contributing
 

@@ -1,3 +1,3 @@
-import PageView from './PageView.container';
+import PageView from './PageView';
 
 export default PageView;

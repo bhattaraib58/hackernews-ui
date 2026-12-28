@@ -1,6 +1,4 @@
-import React from 'react';
-import PropTypes from 'prop-types';
-import { NavLink as Link } from 'react-router-dom';
+import { NavLink as Link } from 'react-router';
 
 import ROUTES from 'constants/routes';
 import { ITEMS_PER_PAGE } from 'constants/numbers';
@@ -31,11 +29,5 @@ function NextPage({ storyType = '', page = 0, news = [] }) {
 
   return null;
 }
-
-NextPage.propTypes = {
-  news: PropTypes.array,
-  storyType: PropTypes.string,
-  page: PropTypes.number
-};
 
 export default NextPage;

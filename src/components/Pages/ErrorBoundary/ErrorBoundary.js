@@ -1,5 +1,4 @@
-import { PropTypes } from 'prop-types';
-import React, { Component } from 'react';
+import { Component } from 'react';
 
 import appConfig from 'appConfig';
 
@@ -53,7 +52,3 @@ export default class ErrorBoundary extends Component {
     return this.props.children;
   }
 }
-
-ErrorBoundary.propTypes = {
-  children: PropTypes.node
-};

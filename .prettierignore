@@ -15,3 +15,4 @@ logs
 
 # NPM files
 package.json
+package-lock.json

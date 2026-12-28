@@ -1,16 +1,14 @@
-import { version, name } from '../package.json';
+import metadata from '../package.json' with { type: 'json' };
 
-/**
- * Application wide configuration.
- */
+const { name, version } = metadata;
 const appConfig = {
-  baseApiURI: process.env.REACT_APP_BASE_API_URI || 'https://hacker-news.firebaseio.com/v0/',
-  devMode: process.env.NODE_ENV === 'development',
-  isProdMode: process.env.NODE_ENV === 'production',
+  devMode: import.meta.env.DEV,
   app: {
-    name: name || 'Hacker News',
-    version: version || '1.2.5'
-  }
+    name,
+    version,
+    port: Number(import.meta.env.VITE_PORT) || 5173
+  },
+  baseApiURI: import.meta.env.VITE_API_BASE_URL?.trim() || 'https://hacker-news.firebaseio.com/v0/'
 };
 
 export default appConfig;

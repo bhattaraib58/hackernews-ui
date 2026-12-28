@@ -59,7 +59,7 @@ If you have any suggestions or new feature requests, create an [issue](https://g
 
 If the code you add to a file looks drastically different from the existing code around it, it throws readers out of their rhythm when they to read it.
 
-We suggest you to `yarn lint:fix` your code before commit. This command will try to fix common linter issues automatically.
+We suggest you to `npm run lint:fix` your code before commit. This command will try to fix common linter issues automatically.
 
 Here are some linting rules we enforce in the app [APP](.eslintrc).
 

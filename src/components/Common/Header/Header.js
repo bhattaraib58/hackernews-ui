@@ -1,5 +1,4 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 
 import ROUTES from 'constants/routes';
 import Logo from 'assets/images/Logo.gif';

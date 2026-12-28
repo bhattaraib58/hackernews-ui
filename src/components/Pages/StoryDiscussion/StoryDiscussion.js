@@ -1,5 +1,5 @@
-import PropTypes from 'prop-types';
-import React, { useState } from 'react';
+import { useParams } from 'react-router';
+import { useState } from 'react';
 
 import Story from 'components/Common/Story';
 import Comment from 'components/Common/Comment';
@@ -9,12 +9,11 @@ import styles from './StoryDiscussion.module.css';
 /**
  * Story Discussion Component.
  *
- * @param {*} props
- *
  * @returns {Component}
  */
-function StoryDiscussion({ match = {} }) {
-  const storyId = parseInt(match?.params?.storyId || '');
+function StoryDiscussion() {
+  const { storyId: id } = useParams();
+  const storyId = parseInt(id);
 
   const [storyInfo, setStoryInfo] = useState({});
   const { story, gettingItemSuccess } = storyInfo;
@@ -38,9 +37,5 @@ function StoryDiscussion({ match = {} }) {
     </div>
   );
 }
-
-StoryDiscussion.propTypes = {
-  match: PropTypes.object
-};
 
 export default StoryDiscussion;

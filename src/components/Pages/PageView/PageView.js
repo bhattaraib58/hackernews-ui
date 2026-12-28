@@ -1,6 +1,7 @@
-import PropTypes from 'prop-types';
-import React, { useEffect, useMemo } from 'react';
-import BeatLoader from 'react-spinners/BeatLoader';
+import { useParams } from 'react-router';
+import { useQuery } from '@tanstack/react-query';
+import { getAllNews } from 'services/news';
+import { BeatLoader } from 'react-spinners';
 
 import { ITEMS_PER_PAGE } from 'constants/numbers';
 
@@ -8,52 +9,34 @@ import Story from 'components/Common/Story';
 import NextPage from 'components/Pages/PageView/Components/NextPage';
 
 /**
- * Page View Component.
- *
- * @param {*} props
- *
- * @returns {Component}
+ * Render one page of the selected feed.
+ * @returns {React.JSX.Element} Stories, a loader or a request error.
  */
-function PageView({
-  news = [],
-  match = {},
-  gettingAllNewsError,
-  gettingAllNews = false,
-  gettingAllNewsSuccess = false,
+function PageView() {
+  const { storyType = 'top', page = '1' } = useParams();
+  const currentPageNumber = Number(page);
+  const {
+    data: news = [],
+    isPending,
+    isError
+  } = useQuery({
+    queryKey: ['news', storyType],
+    /** Normalize the feed response to an array of item IDs. */
+    queryFn: async () => Object.values((await getAllNews(storyType + 'stories.json')) ?? {})
+  });
+  const start = (currentPageNumber - 1) * ITEMS_PER_PAGE;
+  const stories = news.slice(start, start + ITEMS_PER_PAGE);
 
-  getAllNews = () => {}
-}) {
-  const { storyType = 'top', page = 1 } = match?.params;
-  const currentPageNumber = parseInt(page);
-
-  useEffect(() => {
-    const newsEndpoint = storyType + 'stories.json';
-
-    getAllNews({
-      storyType: newsEndpoint
-    });
-  }, [storyType, getAllNews]);
-
-  const stories = useMemo(() => {
-    const previousPage = currentPageNumber - 1;
-    const startItemsIndex = previousPage * ITEMS_PER_PAGE;
-    const endItemsIndex = currentPageNumber * ITEMS_PER_PAGE;
-
-    const currentPageStories = news?.slice(startItemsIndex, endItemsIndex) || [];
-
-    return currentPageStories;
-  }, [news, currentPageNumber]);
-
-  if (gettingAllNews) {
+  if (isPending) {
     return (
       <div className="center mt-20 mb-20">
-        <BeatLoader color="#F46526" loading={gettingAllNews} size={20} margin={5} />
+        <BeatLoader color="#F46526" size={20} margin={5} />
       </div>
     );
-  } else if (!gettingAllNews && !gettingAllNewsSuccess && gettingAllNewsError) {
+  } else if (isError) {
     return (
       <div className="center">
-        <p className="text-danger">{gettingAllNewsError}</p>
+        <p className="text-danger">Error fetching news</p>
       </div>
     );
   }
@@ -61,21 +44,12 @@ function PageView({
   return (
     <div>
       {stories.map((storyId, index) => (
-        <Story key={storyId} storyId={storyId} storyIndex={(currentPageNumber - 1) * ITEMS_PER_PAGE + index + 1} />
+        <Story key={storyId} storyId={storyId} storyIndex={start + index + 1} />
       ))}
 
       <NextPage storyType={storyType} page={page} news={news} />
     </div>
   );
 }
-
-PageView.propTypes = {
-  getAllNews: PropTypes.func,
-  gettingAllNews: PropTypes.bool,
-  gettingAllNewsError: PropTypes.any,
-  gettingAllNewsSuccess: PropTypes.bool,
-  match: PropTypes.object,
-  news: PropTypes.array
-};
 
 export default PageView;
