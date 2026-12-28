@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [master]
+    branches: [main]
   pull_request:
   workflow_dispatch:
 
@@ -26,7 +26,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          fetch-depth: ${{ github.ref == 'refs/heads/master' && '0' || '1' }}
+          fetch-depth: ${{ github.ref == 'refs/heads/main' && '0' || '1' }}
 
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
@@ -37,10 +37,10 @@ jobs:
       - run: npx playwright install --with-deps --only-shell chromium
       - run: npm run test:e2e
 
-      - name: Detect release version on master
+      - name: Detect release version on main
         id: version
         if: |
-          github.ref == 'refs/heads/master' &&
+          github.ref == 'refs/heads/main' &&
           (
             github.event_name == 'workflow_dispatch' ||
             (
@@ -71,7 +71,7 @@ jobs:
             const manifest = process.env.BEFORE + ':package.json';
             const files = execFileSync('git', ['ls-tree', '--name-only', process.env.BEFORE, 'package.json']);
             if (!files.length) {
-              console.log('First package.json on master. Skipping automatic release.');
+              console.log('First package.json on main. Skipping automatic release.');
               process.exit(0);
             }
 
@@ -88,7 +88,7 @@ jobs:
     name: Publish GitHub release
     needs: check
     if: |
-      github.ref == 'refs/heads/master' &&
+      github.ref == 'refs/heads/main' &&
       (
         github.event_name == 'push' ||
         github.event_name == 'workflow_dispatch'
@@ -111,7 +111,7 @@ jobs:
           if [[ "$GITHUB_EVENT_NAME" == "push" ]]; then
             pulls=$(gh api "repos/$GH_REPO/commits/$GITHUB_SHA/pulls")
 
-            if ! jq -e --arg sha "$GITHUB_SHA" 'any(.[]; .merged_at and .base.ref == "master" and .merge_commit_sha == $sha)' <<< "$pulls" >/dev/null; then
+            if ! jq -e --arg sha "$GITHUB_SHA" 'any(.[]; .merged_at and .base.ref == "main" and .merge_commit_sha == $sha)' <<< "$pulls" >/dev/null; then
               echo "No merged pull request for this commit."
               exit 0
             fi
